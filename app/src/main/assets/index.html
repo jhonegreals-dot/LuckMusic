@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0a0e">
+  <meta name="description" content="LuckMusic — مشغل الموسيقى الخاص بك">
+  <title>LuckMusic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+      <div class="brand"><span class="brand-mark">♫</span><span>Luck<span class="brand-accent">Music</span></span></div>
+      <button class="icon-btn" id="settingsBtn" aria-label="الإعدادات">⚙</button>
+    </header>
+
+    <main>
+      <section class="greeting-card">
+        <div class="eyebrow">مساحتك الموسيقية</div>
+        <h1>عيش اللحظة،<br><span>وخلي الموسيقى تهضر.</span></h1>
+        <p>موسيقاك كلها في مكان واحد.</p>
+        <div class="hero-note" aria-hidden="true">♫</div>
+      </section>
+
+      <section class="continue-card" id="continueCard" hidden aria-label="متابعة الاستماع">
+        <div class="continue-art" id="continueArt">♫</div>
+        <div class="continue-meta" id="continueOpen" role="button" tabindex="0">
+          <small>كمل الاستماع</small>
+          <strong id="continueTitle">اختار أغنية</strong>
+          <span id="continueArtist">مكتبتك الموسيقية</span>
+        </div>
+        <button class="continue-play" id="continuePlay" aria-label="تشغيل أو إيقاف">▶</button>
+      </section>
+
+      <section class="library-tools">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="قلب على أغنية أو ملف..." autocomplete="off"></label>
+        <button class="filter-btn" id="sortBtn" title="ترتيب الأغاني">↕</button>
+      </section>
+
+      <section class="import-actions">
+        <button class="primary-btn" id="addSongsBtn"><span>＋</span> زيد الأغاني</button>
+        <button class="secondary-btn" id="addFolderBtn"><span>▤</span> استيراد مجلد</button>
+        <button class="secondary-btn scan-native-btn" id="scanPhoneBtn"><span>⟳</span> اكتشف جميع أغاني الهاتف</button>
+        <input id="audioInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus" multiple hidden>
+        <input id="folderInput" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.opus" webkitdirectory directory multiple hidden>
+      </section>
+      <div class="import-hint" id="storageHint">اختار عدة أغاني دفعة وحدة. غادي نحاولو نحفظوها فمكتبتك على هاد الجهاز.</div>
+
+      <nav class="category-tabs" aria-label="أقسام المكتبة">
+        <button class="tab active" data-view="all">الأغاني <span id="allCount">0</span></button>
+        <button class="tab" data-view="recent">الأخيرة</button>
+        <button class="tab" data-view="favorites">المفضلة <span id="favCount">0</span></button>
+        <button class="tab" data-view="playlists">قوائم التشغيل</button>
+      </nav>
+
+      <section class="section-head">
+        <div><div class="section-kicker">مكتبتك</div><h2 id="listTitle">كل الأغاني</h2></div>
+        <button class="text-btn" id="newPlaylistBtn">＋ قائمة جديدة</button>
+      </section>
+
+      <section id="playlistStrip" class="playlist-strip" hidden></section>
+      <section id="songList" class="song-list" aria-live="polite">
+        <div class="empty-state"><div class="empty-icon">♫</div><h3>المكتبة مازال خاوية</h3><p>زيد الأغاني ديالك باش تبدا تسمع ليها هنا.</p><button class="primary-btn" id="emptyAddBtn">اختار الأغاني</button></div>
+      </section>
+    </main>
+
+    <section class="player" id="player">
+      <div class="player-topline"><span id="playerStatus">ما كاين حتى شي أغنية خدامة</span><span id="timeLabel">00:00</span></div>
+      <input type="range" id="seekBar" min="0" max="1000" value="0" aria-label="تقدم الأغنية">
+      <div class="player-main">
+        <div class="current-art" id="currentArt">♫</div>
+        <div class="current-meta"><strong id="currentTitle">اختار أغنية</strong><small id="currentArtist">LuckMusic Player</small></div>
+        <button class="player-action" id="favoriteCurrentBtn" title="إضافة للمفضلة">♡</button>
+        <button class="big-play" id="playBtn" title="تشغيل أو إيقاف">▶</button>
+      </div>
+      <div class="player-controls">
+        <button id="shuffleBtn" class="small-control" title="خلط الأغاني">⤨</button>
+        <button id="prevBtn" class="small-control" title="السابقة">⏮</button>
+        <button id="nextBtn" class="small-control" title="التالية">⏭</button>
+        <button id="repeatBtn" class="small-control" title="تكرار">↻</button>
+        <div class="volume-control"><span>♪</span><input id="volumeBar" type="range" min="0" max="1" step="0.05" value="0.85" aria-label="الصوت"></div>
+      </div>
+      <audio id="audio" preload="metadata"></audio>
+    </section>
+
+    <footer class="bottom-nav">
+      <button class="bottom-item selected" data-view="all"><span>⌂</span><small>الرئيسية</small></button>
+      <button class="bottom-item" data-view="recent"><span>◷</span><small>الأخيرة</small></button>
+      <button class="bottom-item" data-view="favorites"><span>♡</span><small>المفضلة</small></button>
+      <button class="bottom-item" id="bottomSettings"><span>⚙</span><small>الإعدادات</small></button>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <div class="modal-head"><div><div class="section-kicker">تخصيص</div><h2 id="settingsTitle">الإعدادات</h2></div><button class="close-btn" data-close="settingsModal">×</button></div>
+      <div class="setting-row"><div><strong>لون الواجهة</strong><small>اختار اللون اللي يعجبك</small></div><div class="color-options"><button class="color-dot orange active" data-accent="orange" aria-label="برتقالي"></button><button class="color-dot purple" data-accent="purple" aria-label="بنفسجي"></button><button class="color-dot blue" data-accent="blue" aria-label="أزرق"></button><button class="color-dot green" data-accent="green" aria-label="أخضر"></button></div></div>
+      <div class="setting-row"><div><strong>التشغيل التلقائي</strong><small>شغل الأغنية التالية ملي تسالي</small></div><label class="switch"><input type="checkbox" id="autoNextSetting" checked><span></span></label></div>
+      <div class="setting-row"><div><strong>إظهار الملفات المخفية</strong><small>إظهار الملفات الصوتية بلا اسم فني</small></div><label class="switch"><input type="checkbox" id="showAllSetting" checked><span></span></label></div>
+      <div class="setting-row"><div><strong>مؤقت النوم</strong><small>وقف الموسيقى من بعد مدة</small></div><select id="sleepTimer"><option value="0">غير مفعل</option><option value="15">15 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option></select></div>
+      <div class="setting-actions"><button class="secondary-btn full" id="exportBackupBtn">تصدير نسخة من القوائم والمفضلة</button><button class="danger-btn full" id="clearLibraryBtn">مسح المكتبة المحفوظة</button></div>
+      <p class="modal-note">الأغاني والقوائم كتتحفظ محلياً على هاد الجهاز. مسح بيانات التطبيق من إعدادات أندرويد يقدر يمسحها.</p>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="playlistModal" hidden>
+    <section class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="playlistTitle">
+      <div class="modal-head"><h2 id="playlistTitle">قائمة تشغيل جديدة</h2><button class="close-btn" data-close="playlistModal">×</button></div>
+      <label class="field-label" for="playlistNameInput">اسم القائمة</label>
+      <input class="text-input" id="playlistNameInput" maxlength="40" placeholder="مثلاً: أغاني الليل">
+      <button class="primary-btn full" id="createPlaylistConfirm">إنشاء القائمة</button>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="addToPlaylistModal" hidden>
+    <section class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="addToPlaylistTitle">
+      <div class="modal-head"><h2 id="addToPlaylistTitle">زيد للقائمة</h2><button class="close-btn" data-close="addToPlaylistModal">×</button></div>
+      <div id="playlistChoices" class="playlist-choices"></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop now-playing-backdrop" id="nowPlayingModal" hidden>
+    <section class="modal now-playing-modal" role="dialog" aria-modal="true" aria-labelledby="nowPlayingTitle">
+      <div class="modal-head"><span class="section-kicker">LUCKMUSIC PLAYER</span><button class="close-btn" data-close="nowPlayingModal" aria-label="إغلاق">×</button></div>
+      <div class="large-art" id="largeArt">♫</div>
+      <div class="now-playing-info"><h2 id="nowPlayingTitle">اختار أغنية</h2><p id="nowPlayingArtist">LuckMusic</p></div>
+      <div class="large-progress"><span id="largeCurrentTime">00:00</span><input type="range" id="largeSeekBar" min="0" max="1000" value="0"><span id="largeDuration">00:00</span></div>
+      <div class="large-controls"><button id="largePrevBtn" aria-label="السابق">⏮</button><button id="largePlayBtn" class="large-play" aria-label="تشغيل أو إيقاف">▶</button><button id="largeNextBtn" aria-label="التالي">⏭</button></div>
+      <div class="large-secondary"><button id="largeFavoriteBtn">♡ المفضلة</button><span>تشغيل مستمر مع إشعار التحكم</span></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
